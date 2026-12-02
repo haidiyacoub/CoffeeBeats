@@ -356,6 +356,8 @@
 
     .location-card { display: flex; flex-direction: column; border-radius: 3px; overflow: hidden; box-shadow: 0 16px 48px rgba(0,0,0,0.09); }
     .location-map { width: 100%; height: 280px; border: none; display: block; }
+    .location-map-crop { height: 280px; overflow: hidden; position: relative; }
+    .location-map-crop .location-map { height: 332px; position: absolute; top: 0; left: 0; }
     .location-info { background: var(--lightgrey); padding: 24px 28px; }
     .location-name { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dark); margin-bottom: 6px; }
     .location-detail { font-size: 12px; font-weight: 300; color: var(--mid); line-height: 1.7; letter-spacing: 0.03em; }
@@ -484,7 +486,7 @@
                 <label class="form-label">Which branch did you visit?</label>
                 <div class="branch-row" role="group">
                   <button type="button" class="branch-btn" data-value="Maadi" onclick="selectBranch(this)" aria-pressed="false"><span class="b-icon">🎭</span><span class="b-name">Maadi</span></button>
-                  <button type="button" class="branch-btn" data-value="OX Egypt" onclick="selectBranch(this)" aria-pressed="false"><span class="b-icon">🎬</span><span class="b-name">OX Egypt</span></button>
+                  <button type="button" class="branch-btn" data-value="OX Egypt" onclick="selectBranch(this)" aria-pressed="false"><span class="b-icon">🪩</span><span class="b-name">OX Egypt</span></button>
                   <button type="button" class="branch-btn" data-value="Delivery" onclick="selectBranch(this)" aria-pressed="false"><span class="b-icon">🛵</span><span class="b-name">Delivery</span></button>
                 </div>
               </div>
@@ -600,9 +602,11 @@
         </div>
       </div>
       <div class="location-card">
-        <iframe class="location-map" src="https://maps.google.com/maps?q=OX+Egypt&ll=30.0930216,31.32809&z=17&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Coffee Beats OX Egypt"></iframe>
+        <div class="location-map-crop">
+          <iframe class="location-map" src="https://maps.google.com/maps?q=OX+Egypt&ll=30.0930216,31.32809&z=17&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Coffee Beats OX Egypt"></iframe>
+        </div>
         <div class="location-info">
-          <p class="location-name">Coffee Beats OX Egypt</p>
+          <p class="location-name">Coffee Beats @ OX Egypt</p>
           <p class="location-detail">Inside OX Egypt</p>
           <a class="location-link" href="https://maps.app.goo.gl/7X7MDStYrYfHL5bHA" target="_blank" rel="noopener noreferrer">Get Directions →</a>
         </div>
